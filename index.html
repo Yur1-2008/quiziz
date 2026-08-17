@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Sistema Solar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0b0d17;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .quiz-card {
+      background-color: #151932;
+      border: 1px solid #232a4d;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #4cc9f0;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .pergunta-texto {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .opcoes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-opcao {
+      background-color: #1d2445;
+      color: #e0e6ed;
+      border: 2px solid #2e386b;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-opcao:hover {
+      background-color: #4361ee;
+      border-color: #4cc9f0;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-reiniciar {
+      background-color: #4cc9f0;
+      color: #0b0d17;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-reiniciar:hover {
+      opacity: 0.9;
+    }
+
+    .resultado-texto {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      color: #f72585;
+    }
+
+    .escondido {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-card">
+    <h1>🚀 Quiz: Sistema Solar</h1>
+    
+    <div id="quiz-box">
+      <p id="pergunta" class="pergunta-texto">Carregando pergunta...</p>
+      <div id="opcoes" class="opcoes-grid"></div>
+    </div>
+
+    <div id="resultado-box" class="escondido">
+      <h2>Fim do Quiz! 🎉</h2>
+      <p id="pontuacao" class="resultado-texto"></p>
+      <button class="btn-reiniciar" onclick="reiniciarQuiz()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script>
+    const perguntas = [
+      {
+        pergunta: "Qual é o maior planeta do Sistema Solar?",
+        opcoes: ["Terra", "Júpiter", "Saturno", "Marte"],
+        correta: 1
+      },
+      {
+        pergunta: "Qual planeta é conhecido como o 'Planeta Vermelho'?",
+        opcoes: ["Vênus", "Marte", "Mercúrio", "Urano"],
+        correta: 1
+      },
+      {
+        pergunta: "Qual planeta possui os anéis mais visíveis do Sistema Solar?",
+        opcoes: ["Saturno", "Netuno", "Júpiter", "Urano"],
+        correta: 0
+      },
+      {
+        pergunta: "Qual é o planeta mais próximo do Sol?",
+        opcoes: ["Terra", "Vênus", "Mercúrio", "Marte"],
+        correta: 2
+      }
+    ];
+
+    let indiceAtual = 0;
+    let pontuacao = 0;
+
+    const elPergunta = document.getElementById("pergunta");
+    const elOpcoes = document.getElementById("opcoes");
+    const elQuizBox = document.getElementById("quiz-box");
+    const elResultadoBox = document.getElementById("resultado-box");
+    const elPontuacao = document.getElementById("pontuacao");
+
+    function carregarPergunta() {
+      const q = perguntas[indiceAtual];
+      elPergunta.innerText = `${indiceAtual + 1}. ${q.pergunta}`;
+      elOpcoes.innerHTML = "";
+
+      q.opcoes.forEach((opcao, index) => {
+        const btn = document.createElement("button");
+        btn.classList.add("btn-opcao");
+        btn.innerText = opcao;
+        btn.onclick = () => checarResposta(index);
+        elOpcoes.appendChild(btn);
+      });
+    }
+
+    function checarResposta(indexSelecionado) {
+      if (indexSelecionado === perguntas[indiceAtual].correta) {
+        pontuacao++;
+      }
+
+      indiceAtual++;
+
+      if (indiceAtual < perguntas.length) {
+        carregarPergunta();
+      } else {
+        exibirResultado();
+      }
+    }
+
+    function exibirResultado() {
+      elQuizBox.classList.add("escondido");
+      elResultadoBox.classList.remove("escondido");
+      elPontuacao.innerText = `Você acertou ${pontuacao} de ${perguntas.length} perguntas!`;
+    }
+
+    function reiniciarQuiz() {
+      indiceAtual = 0;
+      pontuacao = 0;
+      elResultadoBox.classList.add("escondido");
+      elQuizBox.classList.remove("escondido");
+      carregarPergunta();
+    }
+
+    carregarPergunta();
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Sistema Solar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0b0d17;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .quiz-card {
+      background-color: #151932;
+      border: 1px solid #232a4d;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #4cc9f0;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .pergunta-texto {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .opcoes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-opcao {
+      background-color: #1d2445;
+      color: #e0e6ed;
+      border: 2px solid #2e386b;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-opcao:hover {
+      background-color: #4361ee;
+      border-color: #4cc9f0;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-reiniciar {
+      background-color: #4cc9f0;
+      color: #0b0d17;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-reiniciar:hover {
+      opacity: 0.9;
+    }
+
+    .resultado-texto {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      color: #f72585;
+    }
+
+    .escondido {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-card">
+    <h1>🚀 Quiz: Sistema Solar</h1>
+    
+    <div id="quiz-box">
+      <p id="pergunta" class="pergunta-texto">Carregando pergunta...</p>
+      <div id="opcoes" class="opcoes-grid"></div>
+    </div>
+
+    <div id="resultado-box" class="escondido">
+      <h2>Fim do Quiz! 🎉</h2>
+      <p id="pontuacao" class="resultado-texto"></p>
+      <button class="btn-reiniciar" onclick="reiniciarQuiz()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script>
+    const perguntas = [
+      {
+        pergunta: "Qual é o maior planeta do Sistema Solar?",
+        opcoes: ["Terra", "Júpiter", "Saturno", "Marte"],
+        correta: 1
+      },
+      {
+        pergunta: "Qual planeta é conhecido como o 'Planeta Vermelho'?",
+        opcoes: ["Vênus", "Marte", "Mercúrio", "Urano"],
+        correta: 1
+      },
+      {
+        pergunta: "Qual planeta possui os anéis mais visíveis do Sistema Solar?",
+        opcoes: ["Saturno", "Netuno", "Júpiter", "Urano"],
+        correta: 0
+      },
+      {
+        pergunta: "Qual é o planeta mais próximo do Sol?",
+        opcoes: ["Terra", "Vênus", "Mercúrio", "Marte"],
+        correta: 2
+      }
+    ];
+
+    let indiceAtual = 0;
+    let pontuacao = 0;
+
+    const elPergunta = document.getElementById("pergunta");
+    const elOpcoes = document.getElementById("opcoes");
+    const elQuizBox = document.getElementById("quiz-box");
+    const elResultadoBox = document.getElementById("resultado-box");
+    const elPontuacao = document.getElementById("pontuacao");
+
+    function carregarPergunta() {
+      const q = perguntas[indiceAtual];
+      elPergunta.innerText = `${indiceAtual + 1}. ${q.pergunta}`;
+      elOpcoes.innerHTML = "";
+
+      q.opcoes.forEach((opcao, index) => {
+        const btn = document.createElement("button");
+        btn.classList.add("btn-opcao");
+        btn.innerText = opcao;
+        btn.onclick = () => checarResposta(index);
+        elOpcoes.appendChild(btn);
+      });
+    }
+
+    function checarResposta(indexSelecionado) {
+      if (indexSelecionado === perguntas[indiceAtual].correta) {
+        pontuacao++;
+      }
+
+      indiceAtual++;
+
+      if (indiceAtual < perguntas.length) {
+        carregarPergunta();
+      } else {
+        exibirResultado();
+      }
+    }
+
+    function exibirResultado() {
+      elQuizBox.classList.add("escondido");
+      elResultadoBox.classList.remove("escondido");
+      elPontuacao.innerText = `Você acertou ${pontuacao} de ${perguntas.length} perguntas!`;
+    }
+
+    function reiniciarQuiz() {
+      indiceAtual = 0;
+      pontuacao = 0;
+      elResultadoBox.classList.add("escondido");
+      elQuizBox.classList.remove("escondido");
+      carregarPergunta();
+    }
+
+    carregarPergunta();
+  </script>
+
+</body>
+</html>
